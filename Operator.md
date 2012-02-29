@@ -47,7 +47,7 @@ condition ? true-expression : false-expression
 ##logical operator
 ###&&
 ###||
-##substitution operator
+##[[substitution]] operator
 ###=
 ###+=
 ###-=
