@@ -12,7 +12,7 @@ global
 local  
 static  
 
-if  
+[[if]]  
 else  
 for  
 while  
