@@ -14,8 +14,8 @@ static
 
 [[if]]  
 else  
-for  
-while  
+[[for]]  
+[[while]]  
 
 return  
 break  
