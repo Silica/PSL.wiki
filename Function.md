@@ -12,6 +12,17 @@
 
     func(i) return i + 1;
 
+inner function
+
+    func(i)
+    {
+        innerfunc(x)
+        {
+            return x + 1;
+        }
+        return innerfunc(i);
+    }
+
 ###Function Call
 `FunctionName(ArgumentList);`
 
