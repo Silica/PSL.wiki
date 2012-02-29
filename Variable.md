@@ -1,4 +1,4 @@
-# 変数(Variable)
+#Variable(変数)
 ## PSL variable
 PSLでの変数の扱いについて．
 ###宣言は必要無い
