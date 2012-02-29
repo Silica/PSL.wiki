@@ -31,3 +31,9 @@ inner function
 `returnvalue = func(i);`
 
 `v = func(i) + x;`
+
+###Function in Variable
+
+    func(x) return x + 1;
+    f = func;
+    r = f(1); // r is 2
