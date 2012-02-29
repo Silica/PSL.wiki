@@ -1,0 +1,69 @@
+#Operator
+##Unary Operator
+###+
+###-
+###*
+dereference
+###&
+reference
+###!
+###~
+###++
+    i = 1;
+    j = i++; // j == 1
+    k = ++i; // k == 3
+###--
+##Binary Operator
+###+
+addition
+###-
+subtract
+###*
+mul
+###/
+div
+###%
+mod
+###&
+bit and
+###|
+bit or
+###^
+bit xor
+###<<
+left shift
+###>>
+right shift
+##Ternary Operator
+###?:
+condition ? true-expression : false-expression
+##comparison operator
+###==
+###!=
+###<=
+###>=
+###<
+###>
+##logical operator
+###&&
+###||
+##substitution operator
+###=
+###+=
+###-=
+###*=
+###/=
+###%=
+###&=
+###|=
+###^=
+###<<=
+###>>=
+##assignment operator
+###:=
+##function call
+###()
+##array index
+###[]
+##member access
+###.
