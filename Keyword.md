@@ -8,17 +8,17 @@
     return = 1; // parse error
 
 ##意味のある語
-global  
-local  
-static  
+[[global]]  
+[[local]]  
+[[static]]  
 
 [[if]]  
 else  
 [[for]]  
 [[while]]  
 
-return  
-break  
-continue  
-yield  
-goto  
+[[return]]  
+[[break]]  
+[[continue]]  
+[[yield]]  
+[[goto]]  
