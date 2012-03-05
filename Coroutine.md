@@ -12,3 +12,22 @@
 		print(t());
 result:  
 `aaa0bbb1ccc2ddd3`
+
+##値の受け渡し
+	func(x)
+	{
+		while (1)
+		{
+			y = yield;
+			print(x + y);
+		}
+	}
+
+	(thread t = func)(1);
+	t(2);
+	t(4);
+	t(6);
+result:
+`357`
+
+終了時にスタック残存警告出るけど気にすんな！
