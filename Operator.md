@@ -14,6 +14,7 @@ reference
     k = ++i; // k == 3
 ###--
 ##Binary Operator
+二項演算の結果とその型は左項に従う
 ###+
 addition
 ###-
