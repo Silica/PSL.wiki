@@ -37,3 +37,6 @@ inner function
     func(x) return x + 1;
     f = func;
     r = f(1); // r is 2
+
+###Anonymous Function
+	(arg){statements;}
