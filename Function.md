@@ -23,6 +23,21 @@ inner function
         return innerfunc(i);
     }
 
+内部関数には`func.innerfunc`の形式でアクセスすることも出来る
+
+通常形式の関数定義は、コンパイル時に作成される、即ち
+
+    func := 1;
+    func(i)
+    {
+        print(i);
+    }
+    func(5);
+この様な場合、funcの定義は代入式より下に記述してあるが、  
+関数funcはコンパイル時に既に作成されており、  
+実行時にはfuncにはただ1が代入されるのみである  
+結果、`func(5)`の呼び出しは失敗する  
+
 ###Function Call
 `FunctionName(ArgumentList);`
 
