@@ -12,9 +12,11 @@
 ###ref
 ###pointer
 ###thread
+###object
 ##基本関数
 ###print
 ###foreach
+###eval
 ##strlib
 ###char
 ###ctoi
