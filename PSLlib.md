@@ -9,6 +9,9 @@
 ###float
 ###string
 ###nil
+###ref
+###pointer
+###thread
 ##基本関数
 ###print
 ###foreach
@@ -17,7 +20,7 @@
 ###ctoi
 ###length
 ###getchar
-"#基本クラス
+##基本クラス
 ##array
 ###length
 ###push
