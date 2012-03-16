@@ -56,3 +56,12 @@ inner function
 
 ###Anonymous Function
 	(arg){statements;}
+
+###関数合成
+	func(x) return x+1;
+	func2(y) print(y+1);
+	func3 = func + func2;
+	func3(1);
+
+result:
+`3`
