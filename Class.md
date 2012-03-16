@@ -49,14 +49,48 @@ result:
 これで上の例と全く同じ効果を持つ
 
 ##継承
-そんないいものは無い  
-動的生成を駆使して頑張れ
+そんないいものは無いが  
+動的生成や関数合成を駆使すればそれっぽいことは出来る
 
-クラス自体のコピーも出来るので
+基底クラスをただコピーして、追加要素を加えている形
 
+	base
+	{
+		int i = 1;
+		func() print("method" + i);
+	}
 	derived = base;
 	derived.additionalmember = "default value";
 	derived.additionalmethod = (x){print(additionalmember + x);};
-	derived.func = (x){print("over ride");};
+	derived.func = (){print("over ride!" + additionalmember);};
 	derived instance;
-ぐらいで
+	instance.func(); // over ride!default value
+
+拡張部分を別のクラスにしておいて合成する
+多重継承の形に近い
+
+	base
+	{
+		int i = 1;
+		int j = 2;
+		func() print(i+j);
+	}
+	extend
+	{
+		int k = 3;
+		int l = 4;
+		func() print(i+j+k+l);
+	}
+	derived = base + extend;
+	derived c;
+	c.func(); // 10
+
+合成部分に無名関数を利用する
+
+	derived = base + (){
+		int k = 3;
+		int l = 4;
+		func() print(i+j+k+l);
+	};
+
+尚、クラスの定義は静的だが、その他の操作は動的であることに注意
