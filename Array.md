@@ -78,14 +78,16 @@ result:
 ###table型
 	table t;
 	t.exist("key");
+	t.delete("key");
 	k = t.keys();
 keysはkeyを順に格納した通常の配列を返すが、  
-table型のインスタンスを作成した場合はexistとkyesを含んでしまう  
+table型のインスタンスを作成した場合はexist、deleteとkyesを含んでしまう  
 取り除くのは簡単だが後で考える
 
 これも
 
 	table.exist(list);
+	table.delete(list, key);
 	k = table.keys(list);
 の様に使用可能
 
