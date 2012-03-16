@@ -3,9 +3,10 @@
 ###+
 ###-
 ###*
-dereference
+dereference  
+(cf.[[reference]])
 ###&
-reference
+[[reference]]
 ###!
 ###~
 ###++
@@ -13,6 +14,8 @@ reference
     j = i++; // j == 1
     k = ++i; // k == 3
 ###--
+###$
+[[Closure]]
 ##Binary Operator
 二項演算の結果とその型は左項に従う
 ###+
