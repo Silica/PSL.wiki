@@ -81,7 +81,7 @@ result:
 	t.delete("key");
 	k = t.keys();
 keysはkeyを順に格納した通常の配列を返すが、  
-table型のインスタンスを作成した場合はexist、deleteとkyesを含んでしまう  
+table型のインスタンスを作成した場合はexist、deleteとkeysを含んでしまう  
 取り除くのは簡単だが後で考える
 
 これも
