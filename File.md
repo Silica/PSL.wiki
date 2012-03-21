@@ -1,4 +1,4 @@
-	ref f = *file.open("sample.txt");
+	f = file.open("sample.txt");
 	str = f.read(100);
 
 or
