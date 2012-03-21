@@ -12,7 +12,7 @@
 ###suffix increment/decrement
 `i++;`を`++i;`と解釈する
 
-###論理AND/OR
+###論理AND/ORの短絡評価
 `if (left && right)`の様な場合に左項が偽であれば右項を評価しない
 
 ###()演算子
