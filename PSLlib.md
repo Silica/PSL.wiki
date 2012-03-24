@@ -22,6 +22,16 @@
 ###ctoi
 ###length
 ###getchar
+##time
+###time
+###clock
+###CLOCKS_PER_SEC定数
+##math
+###abs
+###fabs
+###sqrt
+###pow
+###log
 ##基本クラス
 ##array
 ###length
