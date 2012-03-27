@@ -41,7 +41,7 @@ right shift
 ##Ternary Operator
 ###?:
 condition ? true-expression : false-expression
-##comparison operator
+##[[comparison]] operator
 ###==
 ###!=
 ###<=
