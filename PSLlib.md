@@ -1,14 +1,15 @@
 #PSL library
 ##基本定数
-###null
 ###true
 ###false
+###null
+###nullptr
 ##基本型
+###nil
 ###int
 ###hex
 ###float
 ###string
-###nil
 ###ref
 ###pointer
 ###thread
