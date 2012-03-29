@@ -15,8 +15,11 @@
 ###object
 ##基本関数
 ###print
+###type
+###range
 ###foreach
 ###eval
+###GarbageCollection
 ##strlib
 ###char
 ###ctoi
@@ -39,7 +42,9 @@
 ###foreach
 ##table
 ###exist
+###delete
 ###keys
+###foreach
 ##file
 ###open
 ###close
