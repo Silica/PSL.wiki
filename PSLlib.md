@@ -26,6 +26,7 @@
 ###ctoi
 ###length
 ###getchar
+###gets
 ##time
 ###time
 ###clock
