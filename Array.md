@@ -86,6 +86,7 @@ table型のインスタンスを作成した場合はexist、delete、keysとfor
 取り除くのは簡単だが後で考える
 
 foreachは与えた関数に対してkeyとデータのペアを順に渡して実行する
+
 	local list;
 	list["test"] = 1;
 	list["foo"] = "bar";
@@ -100,7 +101,7 @@ result:
 	k[0] == test
 	k[1] == foo
 
-これも
+これもtable型のインスタンスではなくても
 
 	table.exist(list);
 	table.delete(list, key);
