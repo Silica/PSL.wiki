@@ -11,8 +11,6 @@ floating pointer number
 text string
 ###ref
 [[reference]]
-###pointer
-[[reference]]
 ###thread
 [[Coroutine]]
 ###object
