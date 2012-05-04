@@ -1,24 +1,34 @@
 #reference
 ##PSL
-###reference
 	int a = 1;
 	ref r = a;
 	r += 2;
 	if (a == 3)	// true
 		print("true!");
-###pointer
-	int a = 1;
-	r = &a;
-	*r += 2;
-	if (a == 3)	// true
-		print("true!");
 or
 
 	int a = 1;
-	pointer p = a;
-	*p += 2;
+	p = &a;
+	p += 2;
 	if (a == 3)	// true
 		print("true!");
+sample:
+
+	int a = 1;
+	int b = 10;
+	p = &a;
+	p = b;
+	print(a);	// 10
+	p = &b;
+	p = 20;
+	print(b);	// 20
+	if (p == b)	// true
+		print(a + p);	// 30
+	a = 20;
+	if (p == a)	// false
+		hoge;
+	if (a == p)	// true
+		print(p + a);	// 40
 
 ##C++ variable
 ###reference
@@ -29,10 +39,10 @@ or
 		printf("true!");
 
 `variable &r = v; // C++ reference`
-###pointer
+###pointer(same as PSL ref)
 	variable v = 1;
 	variable p = v.pointer();
-	*p += 2;
+	p += 2;
 	if (v == 3)	// true
 		printf("true!");
 
