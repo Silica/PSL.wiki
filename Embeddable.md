@@ -1,16 +1,76 @@
-#Embeddable Script
-##PSL can call C++ function
-variable(variable&)
+#Embeddable Script(組み込みスクリプト)
+PSL can call C++ function  
+C++ can call PSL function
+##C++ class
+###string
+PSL文字列を扱う為の型
 
-...
-##C++ can call PSL function
+	string s;
+	s.c_str();	// const char*
+	s.w_str();	// const wchar_t*
+	// 上はstring::wstringからの暗黙の変換を期待している、明示的には
+	s.w_str().c_str();
 
-    PSL p;
-    p.LocdScript("sample.psl");
-    variable func = p.get("funcname");
-    variable arg = 1;
-    func(arg);
+###variable
+PSL変数を扱う為の型  
+数値や文字列の他に  
+variable function(variable &v)  
+variable method(variable &this_v, variable &v)  
+の二つの型の関数を扱える
 
-`variable(variable&)`
+###PSL
+PSLバーチャルマシン
+* LoadString(const string &str)			// 文字列をソースとしてコンパイルする
+* LoadScript(const string &filename)	// ソースを読み込んでコンパイル、またはバイトコードを読み込む
+* WriteCompiledCode(std::FILE *fp)		// コンパイル済みのバイトコードを出力する
+* WriteCompiledCode(const string &filename)
+* LoadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済みバイトコードを読み込む
+* LoadCompiledCode(const string &filename)
 
-...
+ここまでは全てenum PSL::error列挙体の値を返す
+
+	NONE = 0,
+	FOPEN_ERROR,
+	PARSE_ERROR,
+	NOT_COMPILED_CODE,
+
+* get(const string &name)	// スクリプトグローバル変数を取得する
+* add(const string &name, const variable &v)	// スクリプトグローバル変数を設定する
+* Run(const variable &arg = 0)	// スクリプト実行する
+
+その際に引数を渡せる、スクリプトは一番外側のローカル変数argとして受け取る  
+一番外側でリターンした値を返す
+
+また関数やクラスを登録する為のバインダがある
+
+##binder
+
+###C関数の登録
+
+	p.addFunction("func", func);
+	p.addFunction("func2", func2);
+または連続登録時の省略形もある
+
+	p.addFunction("func", func)("func2", func2);
+
+###C++クラスの登録
+
+	MyClass myinstance;
+	p.addClass<MyClass>("classname")
+		("method", &MyClass::method)
+		("method2", &MyClass::method2)
+		.instance("instancename", &myinstance);
+または
+
+	p.addInstance("classname", "instancename", &myinstance)
+classname、instancename、どちらもスクリプト側のグローバル変数として登録される  
+それ向けに調整したメソッドが無いとclassnameをスクリプトで直接扱うことは出来ない  
+(classname instance;とか出来ない(出来るけどしても意味無い、MyClassのインスタンスまで自動的に作られたりはしない))
+
+##sample
+	PSL p;
+	if (p.LoadScript(argv[1]))
+		return 0;
+	variable v = p.Run();			// スクリプトのグローバル領域でreturnした値が返ってくる
+	variable func = p.get("func");	// グローバル変数の取得(関数も変数に入る)
+	variable r = func(1);			// そのまま呼び出せる
