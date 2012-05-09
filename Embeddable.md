@@ -1,6 +1,11 @@
 #Embeddable Script(組み込みスクリプト)
 PSL can call C++ function  
 C++ can call PSL function
+
+ライブラリのリンクなどは必要ありません  
+あなたのソースファイルからPSL.hをincludeする  
+それだけで使えます
+
 ##C++ class
 ###string
 PSL文字列を扱う為の型
