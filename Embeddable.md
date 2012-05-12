@@ -7,6 +7,7 @@ C++ can call PSL function
 それだけで使えます
 
 ##C++ class
+名前空間PSLに入っています
 ###string
 PSL文字列を扱う為の型
 
@@ -23,7 +24,7 @@ variable function(variable &v)
 variable method(variable &this_v, variable &v)  
 の二つの型の関数を扱える
 
-###PSL
+###PSLVM
 PSLバーチャルマシン
 * LoadString(const string &str)			// 文字列をソースとしてコンパイルする
 * LoadScript(const string &filename)	// ソースを読み込んでコンパイル、またはバイトコードを読み込む
@@ -32,7 +33,7 @@ PSLバーチャルマシン
 * LoadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済みバイトコードを読み込む
 * LoadCompiledCode(const string &filename)
 
-ここまでは全てenum PSL::error列挙体の値を返す
+ここまでは全てenum PSLVM::error列挙体の値を返す
 
 	NONE = 0,
 	FOPEN_ERROR,
@@ -73,7 +74,8 @@ classname、instancename、どちらもスクリプト側のグローバル変�
 (classname instance;とか出来ない(出来るけどしても意味無い、MyClassのインスタンスまで自動的に作られたりはしない))
 
 ##sample
-	PSL p;
+	using namespace PSL;
+	PSLVM p;
 	if (p.LoadScript(argv[1]))
 		return 0;
 	variable v = p.Run();			// スクリプトのグローバル領域でreturnした値が返ってくる
