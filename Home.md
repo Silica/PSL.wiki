@@ -1,1 +1,7 @@
-Welcome to the PSL wiki!
+#Welcome to the PSL wiki!
+
+あなたは自分のプログラムから外部スクリプトを実行することを望んでいますか？
+
+PSLはシンプルな構文とコンパクトなコードで、あなたのプログラムに強力な外部スクリプト機能を実現します．
+
+[[Tutorial]]
