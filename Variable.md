@@ -46,17 +46,18 @@ PSLでの変数の扱いについて．
 
 ...執筆中
 ## C++ variable class
-PSLの動作はvariableクラスの実装によって規定されていると言っても過言ではない．
+PSLの動作はvariableクラスの実装によって規定されていると言っても過言ではない．  
+スクリプト変数が直接そこにあるかの如くvariableクラスのインスタンスを操作することが可能である
 
-整数を代入することが出来る
+整数を格納することが出来る
 
 `variable v = 1;`
 
-浮動小数点数を代入することが出来る
+浮動小数点数を格納することが出来る
 
 `variable d = 1.0;`
 
-文字列を代入することが出来る
+文字列を格納することが出来る
 
 `variable str = "string";`
 
@@ -81,5 +82,43 @@ PSLの動作はvariableクラスの実装によって規定されていると言
     table["foo"] = "bar";
     table[0] = 1;
     table["0"] = 2; // 0とは別物である
+
+variable function(variable &v)型の関数を格納することが出来る  
+variable method(variable &this_v, variable &v)  
+Cのポインタを格納することが出来る  
+PSLのポインタ(参照)変数を作ることも出来る
+
+###演算
+operator=はコピーを作成する  
+コピーコンストラクタもコピーしようとするが、戻り値最適化には注意すること．  
+(これらをコピーではなく内部の参照の差し替えとするコンパイルオプションが検討されている)
+
+各種演算子はスクリプト内と同じ様に扱える様にオーバーロードされているが、  
+&は当然ながら使用していない、代わりに.pointer()を利用する．  
+++と--はどちらも定義されていない．  
+operator()は6つの引数までオーバーロードされている．  
+それ以上直接渡したい場合は各個数の定義を参考に各自で変更を加えること．
+
+型破壊代入演算子:=は  
+.assignment(const variable&)を使う  
+.substitution(const variable&)も存在する  
+(operator=を参照の差し替えとする場合にはこちらかcloneを利用することになるであろう)
+
+* type()
+enum variable::Typeの値を返す
+* clone()
+明示的コピー作成
+* ref()
+v = x.ref()でvはxと同じものを指す  
+メンバ変数に保存する際などにご利用下さい
+* length()
+* exist()
+* push()
+* keys()
+* set()
+* del()
+* instance()
+スクリプトでclass instance;とするのと同じことを  
+variable instance = Class.instance();で出来る
 
 ...執筆中
