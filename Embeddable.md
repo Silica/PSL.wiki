@@ -17,7 +17,7 @@ PSL文字列を扱う為の型
 	// 上はstring::wstringからの暗黙の変換を期待している、明示的には
 	s.w_str().c_str();
 
-###variable
+###[[variable]]
 PSL変数を扱う為の型  
 数値や文字列の他に  
 variable function(variable &v)  
@@ -28,10 +28,10 @@ variable method(variable &this_v, variable &v)
 PSLバーチャルマシン
 * LoadString(const string &str)			// 文字列をソースとしてコンパイルする
 * LoadScript(const string &filename)	// ソースを読み込んでコンパイル、またはバイトコードを読み込む
-* WriteCompiledCode(std::FILE *fp)		// コンパイル済みのバイトコードを出力する
-* WriteCompiledCode(const string &filename)
 * LoadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済みバイトコードを読み込む
 * LoadCompiledCode(const string &filename)
+* WriteCompiledCode(std::FILE *fp)		// コンパイル済みのバイトコードを出力する
+* WriteCompiledCode(const string &filename)
 
 ここまでは全てenum PSLVM::error列挙体の値を返す
 
