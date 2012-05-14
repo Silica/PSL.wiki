@@ -112,11 +112,11 @@ const char*が必要な場合はそこから更に.toString().c_str()
 const wchar_t*が必要な場合は.toString().w_str()とする  
 const char*に対しての暗黙変換、また.c_str()が利用可能だがあまり推奨されない
 
-* type()
+* type()  
 enum variable::Typeの値を返す
-* clone()
+* clone()  
 明示的コピー作成
-* ref()
+* ref()  
 v = x.ref()でvはxと同じものを指す  
 メンバ変数に保存する際などにご利用下さい
 * length()
