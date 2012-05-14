@@ -104,6 +104,14 @@ operator()は6つの引数までオーバーロードされている．
 .substitution(const variable&)も存在する  
 (operator=を参照の差し替えとする場合にはこちらかcloneを利用することになるであろう)
 
+variableから主要な各種基本型への暗黙の変換も定義されている  
+ポインタに対してはテンプレートによってあらゆるポインタに暗黙変換可能  
+(PSLの)stringにも変換可能だが、コンパイラによっては問題を起こす  
+その場合.toString()を利用すること  
+const char*が必要な場合はそこから更に.toString().c_str()  
+const wchar_t*が必要な場合は.toString().w_str()とする  
+const char*に対しての暗黙変換、また.c_str()が利用可能だがあまり推奨されない
+
 * type()
 enum variable::Typeの値を返す
 * clone()
