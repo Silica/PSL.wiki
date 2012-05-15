@@ -3,9 +3,9 @@ PSLにはC++の関数やクラスをスクリプトから容易に扱える様�
 
 ##関数を登録する
 	PSLVM p;
-	p.addFunction("functionname", &func);
+	p.addFunction("FunctionName", &func);
 
-とすることで任意の関数funcをスクリプト側にfunctionnameの名前で登録することが出来ます．
+とすることで任意の関数funcをスクリプト側にFunctionNameの名前で登録することが出来ます．
 
 引数や返り値は[[variable]]で扱える型なら何でもよく、  
 引数の数は6つまでです．(それより多い関数を自動的に登録したい場合はbinder.hを拡張して下さい)
@@ -33,6 +33,7 @@ PSLにはC++の関数やクラスをスクリプトから容易に扱える様�
 	// とすることも出来ます
 
 とするとスクリプト側にグローバル変数instが登録されます．  
+メソッドの引数の数は同じく6つまでです．
 
 	print(inst.getMember());
 	inst.setMember(10);
