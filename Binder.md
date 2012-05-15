@@ -1,0 +1,44 @@
+#Binder
+PSLにはC++の関数やクラスをスクリプトから容易に扱える様にする為のバインダがあります  
+
+##関数を登録する
+	PSLVM p;
+	p.addFunction("functionname", &func);
+
+とすることで任意の関数funcをスクリプト側にfunctionnameの名前で登録することが出来ます．
+
+引数や返り値は[[variable]]で扱える型なら何でもよく、  
+引数の数は6つまでです．(それより多い関数を自動的に登録したい場合はbinder.hを拡張して下さい)
+
+##クラスを登録する
+	class MyClass
+	{
+	public:
+		MyClass(int i){member = i;}
+		int getMember(){return member;}
+		void setMember(int i){member = i;}
+	private:
+		int member;
+	};
+
+というクラスがあるとして
+
+	MyClass inst;
+	p.addClass<MyClass>("ClassName", &func)
+		("getMember", &MyClass::getMember)
+		("setMember", &MyClass::setMember)
+		.instance("instance", &inst);
+	// またはクラスの登録だけを先に行い
+	p.addInstance("Classname", "instance", &inst);
+	// とすることも出来ます
+
+とするとスクリプト側にグローバル変数instが登録されます．  
+
+	print(inst.getMember());
+	inst.setMember(10);
+
+の様にアクセスする事が可能になります．  
+またClassNameもスクリプトグローバル変数として登録されますが、  
+スクリプト側から直接これだけを扱うことは出来ません(自動的にnewする様なことはない)  
+newする関数も登録すれば扱う方法はありますが、詳しい説明はまた今度  
+addInstanceでも見ておいて下さい
