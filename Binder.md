@@ -32,11 +32,11 @@ PSLにはC++の関数やクラスをスクリプトから容易に扱える様�
 	p.addInstance("Classname", "instance", &inst);
 	// とすることも出来ます
 
-とするとスクリプト側にグローバル変数instが登録されます．  
+とするとスクリプト側にグローバル変数instanceが登録されます．  
 メソッドの引数の数は同じく6つまでです．
 
-	print(inst.getMember());
-	inst.setMember(10);
+	print(instance.getMember());
+	instance.setMember(10);
 
 の様にアクセスする事が可能になります．  
 またClassNameもスクリプトグローバル変数として登録されますが、  
