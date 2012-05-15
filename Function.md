@@ -57,6 +57,10 @@ inner function
 ###Anonymous Function
 	(arg){statements;}
 
+無名関数自体は単なる関数リテラルでしかなく、  
+それ以上の特別な振る舞いはしない  
+[[closure]]
+
 ###関数合成
 	func(x) return x+1;
 	func2(y) print(y+1);
