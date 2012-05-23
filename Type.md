@@ -2,12 +2,12 @@
 ##PSL Type
 型名は全て言語的に既定された物ではないことに注意すること(後述)
 ###int
-signed integer
+32bit signed integer
 ###hex
 logical shift
 ###float
-floating pointer number
-###string
+floating point number
+###[[string]]
 text string
 ###ref
 [[reference]]
