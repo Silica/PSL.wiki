@@ -65,9 +65,9 @@ newする関数も登録すれば扱う方法はあります．
 	};
 	// ---
 	p.addClass<test>("test")
-	("set", &test::set)
-	("get", &test::get)
-	("destructor", &test::destructor)
+		("set", &test::set)
+		("get", &test::get)
+		("destructor", &test::destructor);
 	p.addFunction("new_test", &test::New);
 
 	// script
