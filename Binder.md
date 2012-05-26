@@ -49,5 +49,47 @@ PSLにはC++の関数やクラスをスクリプトから容易に扱える様�
 の様にアクセスする事が可能になります．  
 またClassNameもスクリプトグローバル変数として登録されますが、  
 スクリプト側から直接これだけを扱うことは出来ません(自動的にnewする様なことはない)  
-newする関数も登録すれば扱う方法はありますが、詳しい説明はまた今度  
-addInstanceでも見ておいて下さい
+newする関数も登録すれば扱う方法はあります．
+
+##スクリプトからC++クラスのインスタンスを作成するには
+	class test
+	{
+	public:
+		test(int i){x = i;}
+		void set(int i){x = i;}
+		int get()	{return x;}
+		void destructor()	{delete this;}
+		static test *New(int i)	{return new test(i);}
+	private:
+		int x;
+	};
+	// ---
+	p.addClass<test>("test")
+	("set", &test::set)
+	("get", &test::get)
+	("destructor", &test::destructor)
+	p.addFunction("new_test", &test::New);
+
+	// script
+	test t = new_test(5);
+	print(t.get());
+	t.set(10);
+	print(t.get());
+
+これでt.set()やt.get()とアクセスすることが可能ですし  
+スコープを抜ければnewしたインスタンスは自動的に解放されます
+
+更に
+
+	class
+	{
+		return test t = new_test(0);
+	}
+
+とでもしておけば
+
+	class c;
+	c.set(10);
+	print(c.get());
+
+とか出来ます．
