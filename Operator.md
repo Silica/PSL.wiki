@@ -87,6 +87,17 @@ condition ? true-expression : false-expression
 * == !=
 * &&
 * ||
-* ?: (演算子とは違うがlocal global staticの宣言はここ)
+* ?: (演算子とは違うがlocal global staticや変数の宣言はここ)
 * ,
 * = := その他代入演算子 yield
+
+Cとの違いは、多重代入の為にカンマ演算子の優先順位が代入演算子よりも高い
+
+宣言を普通の式の中で扱う、仮引数も式である、の理由により  
+int a,b,c;は書けるがCとは意味が異なる．  
+意図通りに行う場合は仮引数に書くのと同様にint a, int b, int c;とする必要がある．  
+その余波でx ? int a : string a;みたいな変態宣言も書ける．
+
+a = yield b = c;は  
+bにcを代入してbをyield、再開時に受け取った値をaに代入、です．  
+違ったら実装ミスです．
