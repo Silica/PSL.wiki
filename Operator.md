@@ -63,7 +63,7 @@ condition ? true-expression : false-expression
 ###^=
 ###<<=
 ###>>=
-##assignment operator
+##[[assignment]] operator
 ###:=
 ##function call
 ###()
