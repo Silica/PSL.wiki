@@ -15,7 +15,7 @@
 
 PSLでは  
 =をsubstitution演算子  
-:=をassignment演算子  
+:=を[[assignment]]演算子  
 と呼称している
 
 PSLの代入式は基本的に常に値をコピーする
