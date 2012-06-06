@@ -64,6 +64,9 @@ std::stackだと関係ない
 ###PSL_USE_DESTRUCTOR
 スクリプト内のクラスのデストラクタを使う  
 必要ない場合は切ると速い
+###PSL_MEMBER_REGISTER
+メンバアクセスした際に親をレジスタに保存する  
+一時変数を使ったメソッドチェーン、file.open("test").read(100);とか出来る様になる
 ##警告関係
 ###PSL_WARNING_POP_EMPTY_STACK
 空スタックからPOPした場合に警告を出す  
