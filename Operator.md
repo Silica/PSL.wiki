@@ -65,8 +65,9 @@ condition ? true-expression : false-expression
 ###>>=
 ##[[assignment]] operator
 ###:=
-##function call
+##[[function]] call
 ###()
+###`
 ##array index
 ###[]
 ##member access
