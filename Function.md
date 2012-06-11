@@ -40,13 +40,21 @@ inner function
 結果、`func(5)`の呼び出しは失敗する  
 
 ###Function Call
-`FunctionName(ArgumentList);`
+FunctionName(ArgumentList);
 
 `func(i);`
 
 `returnvalue = func(i);`
 
 `v = func(i) + x;`
+
+FunctionName ` ArgumentList;
+
+``func ` i;``
+
+``func3 ` func2 ` func1 ` x,y,z;``  
+same as  
+`func3(func2(func1(x,y,z)));`  
 
 ###Function in Variable
 
