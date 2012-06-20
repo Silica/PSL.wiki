@@ -30,9 +30,9 @@ https://skydrive.live.com/?cid=85BB9456A2A8D41D&id=85BB9456A2A8D41D!1939
 	{
 		using namespace PSL;
 		PSLVM p;
-		if (p.LoadScript("sample.psl"))
+		if (p.loadScript("sample.psl"))
 			return 1;
-		p.Run();
+		p.run();
 		return 0;
 	}
 
@@ -52,10 +52,10 @@ sample.pslというスクリプトを読み込んで実行します
 	{
 		using namespace PSL;
 		PSLVM p;
-		if (p.LoadScript("sample.psl"))
+		if (p.loadScript("sample.psl"))
 			return 1;
 		p.addFunction("mul", &mul);
-		p.Run();
+		p.run();
 		return 0;
 	}
 
@@ -71,9 +71,9 @@ sample.pslというスクリプトを読み込んで実行します
 	{
 		using namespace PSL;
 		PSLVM p;
-		if (p.LoadScript("sample.psl"))
+		if (p.loadScript("sample.psl"))
 			return 1;
-		p.Run();
+		p.run();
 		variable mul = p.get("mul");
 		int i = mul(6, 7);
 		std::printf("%d\n", i);
@@ -92,10 +92,10 @@ sample.pslというスクリプトを読み込んで実行します
 	{
 		using namespace PSL;
 		PSLVM p;
-		if (p.LoadScript("sample.psl"))
+		if (p.loadScript("sample.psl"))
 			return 1;
 		p.add("value", 1024);
-		p.Run();
+		p.run();
 		return 0;
 	}
 
@@ -111,9 +111,9 @@ sample.pslというスクリプトを読み込んで実行します
 	{
 		using namespace PSL;
 		PSLVM p;
-		if (p.LoadScript("sample.psl"))
+		if (p.loadScript("sample.psl"))
 			return 1;
-		p.Run();
+		p.run();
 		variable value = p.get("value");
 		int i = value;
 		std::printf("%d\n", i);
@@ -132,9 +132,9 @@ sample.pslというスクリプトを読み込んで実行します
 	{
 		using namespace PSL;
 		PSLVM p;
-		if (p.LoadScript("sample.psl"))
+		if (p.loadScript("sample.psl"))
 			return 1;
-		variable v = p.Run(10);
+		variable v = p.run(10);
 		int i = v;
 		std::printf("\n%d\n", i);
 		return 0;
