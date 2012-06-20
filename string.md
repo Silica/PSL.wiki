@@ -55,3 +55,15 @@ c_str()でCタイプ文字列(const char*)を返す
 w_str()でconst wchar_t*を返す  
 正確に言えば、w_str()が返すのは(PSLの)wstringであり、  
 そこからの暗黙の変換を期待している
+
+c_str()で得たconst char*の寿命は元のstringと同じである  
+同様にw_str().c_str()で得られるconst wchar_t*の寿命もw_str()が返しているwstringと同じである  
+w_str()の返すwstring一時変数からの暗黙の変換で得たconst wchar_t*の寿命が問題である場合は  
+一旦wstringで受け取ることで使い回すことも可能である
+
+	const wchar_t *ws = str.w_str();
+	foo(ws); // error!
+
+	wstring ws = str.w_str();
+	foo(ws.c_str()); // ok
+	bar(ws.c_str()); // ok!
