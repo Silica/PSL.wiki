@@ -26,12 +26,12 @@ variable method(variable &this_v, variable &v)
 
 ###PSLVM
 PSLバーチャルマシン
-* LoadString(const string &str)			// 文字列をソースとしてコンパイルする
-* LoadScript(const string &filename)	// ソースを読み込んでコンパイル、またはバイトコードを読み込む
-* LoadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済みバイトコードを読み込む
-* LoadCompiledCode(const string &filename)
-* WriteCompiledCode(std::FILE *fp)		// コンパイル済みのバイトコードを出力する
-* WriteCompiledCode(const string &filename)
+* loadString(const string &str)			// 文字列をソースとしてコンパイルする
+* loadScript(const string &filename)	// ソースを読み込んでコンパイル、またはバイトコードを読み込む
+* loadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済みバイトコードを読み込む
+* loadCompiledCode(const string &filename)
+* writeCompiledCode(std::FILE *fp)		// コンパイル済みのバイトコードを出力する
+* writeCompiledCode(const string &filename)
 
 ここまでは全てenum PSLVM::error列挙体の値を返す
 
@@ -42,7 +42,7 @@ PSLバーチャルマシン
 
 * get(const string &name)	// スクリプトグローバル変数を取得する
 * add(const string &name, const variable &v)	// スクリプトグローバル変数を設定する
-* Run(const variable &arg = 0)	// スクリプト実行する
+* run(const variable &arg = 0)	// スクリプト実行する
 
 その際に引数を渡せる、スクリプトは一番外側のローカル変数argとして受け取る  
 一番外側でリターンした値を返す
@@ -76,8 +76,8 @@ classname、instancename、どちらもスクリプト側のグローバル変�
 ##sample
 	using namespace PSL;
 	PSLVM p;
-	if (p.LoadScript(argv[1]))
+	if (p.loadScript(argv[1]))
 		return 0;
-	variable v = p.Run();			// スクリプトのグローバル領域でreturnした値が返ってくる
+	variable v = p.run();			// スクリプトのグローバル領域でreturnした値が返ってくる
 	variable func = p.get("func");	// グローバル変数の取得(関数も変数に入る)
 	variable r = func(1);			// そのまま呼び出せる
