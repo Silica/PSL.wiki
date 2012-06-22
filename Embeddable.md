@@ -8,7 +8,7 @@ C++ can call PSL function
 
 ##C++ class
 名前空間PSLに入っています
-###string
+###[[string]]
 PSL文字列を扱う為の型
 
 	string s;
@@ -24,7 +24,7 @@ variable function(variable &v)
 variable method(variable &this_v, variable &v)  
 の二つの型の関数を扱える
 
-###PSLVM
+###[[PSLVM]]
 PSLバーチャルマシン
 * loadString(const string &str)			// 文字列をソースとしてコンパイルする
 * loadScript(const string &filename)	// ソースを読み込んでコンパイル、またはバイトコードを読み込む
@@ -49,7 +49,7 @@ PSLバーチャルマシン
 
 また関数やクラスを登録する為のバインダがある
 
-##binder
+##[[binder]]
 
 ###C関数の登録
 
