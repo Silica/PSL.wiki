@@ -125,14 +125,42 @@ enum variable::Typeの値を返す
 * ref()  
 v = x.ref()でvはxと同じものを指す  
 メンバ変数に保存する際などにご利用下さい
-* length()
-* exist()
-* push()
-* keys()
-* set()
-* del()
-* instance()
+* length()  
+配列要素数を返す
+* push(const variable &v)  
+配列の要素を追加する  
+または特殊な型用の特殊な値の設定に使う
+* exist(const string &s)  
+メンバが存在するかを返す
+* keys()  
+メンバ名の文字列を持つ配列を返す
+* set(const string &s, const variable &v)  
+メンバを設定する  
+vのコピーを作るのではなく、渡したvそのものがメンバとなる
+* del(const string &s)  
+メンバを削除する
+* instance()  
 スクリプトでclass instance;とするのと同じことを  
 variable instance = Class.instance();で出来る
 
-...執筆中
+###enum variable::Type
+* NIL // 何もない型
+* INT // 整数
+* HEX // 符号無し16進数
+* FLOAT // 浮動小数点数
+* STRING // 文字列
+* POINTER // PSLポインタ(参照)
+* RARRAY // 参照配列(カンマ並びのリスト)
+* OBJECT // オブジェクト
+* METHOD // PSLメソッド
+* CFUNCTION // function
+* CMETHOD // method
+* CPOINTER // Cポインタ
+* THREAD // コルーチンスレッド
+* BCFUNCTION // バインドしたC関数
+* CCMETHOD // バインドしたクラスメソッド
+
+type()メソッドが返してくる他  
+variableのコンストラクタに与えることでその型の変数を作成することが可能である  
+対応しているのは  
+NIL,INT,HEX,FLOAT,STRING,POINTER,RARRAY,THREAD
