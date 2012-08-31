@@ -32,7 +32,7 @@ PSLにはC++の関数やクラスをスクリプトから容易に扱える様�
 というクラスがあるとして
 
 	MyClass inst;
-	p.addClass<MyClass>("ClassName", &func)
+	p.addClass<MyClass>("ClassName")
 		("getMember", &MyClass::getMember)
 		("setMember", &MyClass::setMember)
 		.instance("instance", &inst);
