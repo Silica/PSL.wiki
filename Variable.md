@@ -116,7 +116,8 @@ variableから主要な各種基本型への暗黙の変換も定義されてい
 その場合.toString()を利用すること  
 const char*が必要な場合はそこから更に.toString().c_str()  
 const wchar_t*が必要な場合は.toString().w_str()とする  
-const char*に対しての暗黙変換、また.c_str()が利用可能だがあまり推奨されない
+variableから直接const char*に対しての暗黙変換、また.c_str()が利用可能だがあまり推奨されない  
+(文字列の寿命の関係で内部でローカルstatic変数を使用する)
 
 * type()  
 enum variable::Typeの値を返す
