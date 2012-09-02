@@ -144,6 +144,8 @@ sample.pslというスクリプトを読み込んで実行します
 	print(arg);
 	return arg + 5;
 
-[[Embeddable]]
+***
+
+[C++への組み込みの為の説明](Embeddable)
 
 [STG01](https://skydrive.live.com/?cid=85BB9456A2A8D41D&id=85BB9456A2A8D41D!1934)はPSLを利用したサンプルゲームでソースの一部も公開しています
