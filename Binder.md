@@ -94,3 +94,34 @@ newする関数も登録すれば扱う方法はあります．
 	print(c.get());
 
 とか出来ます．
+
+元のクラスに手を加えてNewやdestructorを用意することが難しい場合は
+
+	class test
+	{
+	public:
+		test(int i){x = i;}
+		void set(int i){x = i;}
+		int get()	{return x;}
+	private:
+		int x;
+	};
+	test *test_new(int i)	{return new test(i);}
+	PSL::variable test_deleter(PSL::variable &this_v, PSL::variable &v)
+	{
+		test *p = this_v;
+		delete p;
+		return 0;
+	}
+	// ---
+	p.addClass<test>("test")
+		("set", &test::set)
+		("get", &test::get);
+	variable test_class = p.get("test");
+	test_class["destructor"] = variable(test_deleter);
+	p.addFunction("new_test", &test_new);
+
+この様にします．  
+newの方は実質同じなので特に説明は要らないとして  
+destructorはvariable::method型の関数を用意して  
+受け取った(スクリプト上における)thisを元にdeleteします．
