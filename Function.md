@@ -104,6 +104,9 @@ same as
 
 戻り値にしたり引数にしたりも普通に出来る
 
+細かいことを言えば、この場合fはfuncと同じものではなくコピーであり  
+例えば関数内の[[static]]変数はそれぞれ別の実体を持つ
+
 ###Anonymous Function
 	(arg){statements;}
 
