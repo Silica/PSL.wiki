@@ -102,6 +102,8 @@ same as
     f = func;
     r = f(1); // r is 2
 
+戻り値にしたり引数にしたりも普通に出来る
+
 ###Anonymous Function
 	(arg){statements;}
 
