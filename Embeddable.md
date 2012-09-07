@@ -81,3 +81,12 @@ classname、instancename、どちらもスクリプト側のグローバル変�
 	variable v = p.run();			// スクリプトのグローバル領域でreturnした値が返ってくる
 	variable func = p.get("func");	// グローバル変数の取得(関数も変数に入る)
 	variable r = func(1);			// そのまま呼び出せる
+
+##ビルド関連
+PSLのビルド(つまりincludeしたソースのコンパイル)にはRTTIも例外処理も必要ありません
+
+PSL.hにはPSLの幾つかの動作を変更する為の[コンパイルオプション](compile-option)が存在します
+defineの有無で切り替えます
+
+PSLは標準の[コンパイルオプション](compile-option)では能動的には例外を投げません  
+但し、bad_allocは全く考慮していません
