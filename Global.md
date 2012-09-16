@@ -59,5 +59,13 @@ variable::operator()を呼び出す場合に環境を渡す必要がある
 func(vm, variable(1, 2, 3));
 などの様に対処すること
 
+或いはPSLVMにcallメソッドが追加されるので  
+vm.call(func, arg);  
+とすればvmの環境を使ってfunc関数をarg引数で呼び出すことが出来る  
+func(vm, variable(1, 2, 3));  
+と  
+vm.call(func, variable(1, 2, 3));  
+は同じ意味である
+
 また、その場合でも環境なしでvariable::operator()を呼び出すことも可能である  
 その場合、中で一時環境が作られ、最低限の基本型だけが組み込まれる
