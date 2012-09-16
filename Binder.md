@@ -125,3 +125,19 @@ newする関数も登録すれば扱う方法はあります．
 newの方は実質同じなので特に説明は要らないとして  
 destructorはvariable::method型の関数を用意して  
 受け取った(スクリプト上における)thisを元にdeleteします．
+
+##グローバル変数として以外の方法でバインドする
+	variable f(variable::Function(), &func);
+
+	variable classObject;
+	ClassObject["get"] = variable(variable::Method<test>(), &MyClass::getMember);
+	ClassObject["set"] = variable(variable::Method<test>(), &MyClass::setMember);
+
+	MyClass instance(5);
+	variable i = ClassObject.instance();
+	i[0] = &instance;
+
+こうすることでバインダを使った場合と同じ内容のvariableをその場で作ることが出来ます  
+後はこのfなりiをPSLVM::run()の引数として渡すなり  
+スクリプトから受け取った関数に引数として渡すなり  
+出来ます
