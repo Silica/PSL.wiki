@@ -119,6 +119,10 @@ const wchar_t*が必要な場合は.toString().w_str()とする
 variableから直接const char*に対しての暗黙変換、また.c_str()が利用可能だがあまり推奨されない  
 (文字列の寿命の関係で内部でローカルstatic変数を使用する)
 
+暗黙変換だけでは問題がある場合もある為  
+static_castを使わずとも明示的な変換を行うメソッド  
+toInt、toDouble、toBool、toPointer<>も存在する
+
 * type()  
 enum variable::Typeの値を返す
 * clone()  
