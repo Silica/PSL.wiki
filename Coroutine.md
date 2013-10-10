@@ -60,10 +60,11 @@ result:
 	variable func = vm.get("func");	// yieldを含む関数
 	variable t = vm.get("t");	// thread化したオブジェクト
 
+	// C++内でthread化することも出来る
 	variable thread = vm.get("thread");	// thread型
 	variable t2 = thread.instance();	// thread型のオブジェクトを作る
 	t2 = func;	// スクリプトで thread t2 = func; とするのと同じ
 
 	// 使い方はスクリプト内と同じ
 	while (t)	// threadが生きていればtrue
-		t(10);
+		t(10);	// yieldからyieldまで実行
