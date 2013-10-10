@@ -54,3 +54,11 @@ result:
 	t4 = t2;
 	print(t2());
 	print(t4()); // 状態ごとコピー出来る！
+
+##C++側からの扱い
+	PSLBM vm;
+	variable func = vm.get("func");	// yieldを含む関数
+	variable t = vm.get("t");	// thread化したオブジェクト
+
+	while (t)	// 使い方はスクリプト内と同じ
+		t(10);
