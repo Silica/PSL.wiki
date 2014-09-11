@@ -1,6 +1,6 @@
 # バイトコード
 
-VMが実行するコードのこともバイトコードと呼ぶが
+VMが実行するコードのこともバイトコードと呼ぶが  
 ここでは外部ファイル等に保存する為にシリアライズされたものを指す
 
 ## 利用する為の関数
@@ -39,10 +39,10 @@ seekすることなく、現在の位置から読み込み/書き込みを行う
 	error writeCompiledCode(variable::buffer &buf)
 	//error loadCompiledCode(variable::buffer &buf) // 使用するべきではない
 
-variable::bufferはシリアライズされたコードを格納する為の内部クラスである
-コンストラクタは引数なし
-unsigned char *get()で先頭のポインタを取り出す
-size_t size()でサイズを取得する
+variable::bufferはシリアライズされたコードを格納する為の内部クラスである  
+コンストラクタは引数なし  
+unsigned char *get()で先頭のポインタを取り出す  
+size_t size()でサイズを取得する  
 手動での読み込み時にこれを利用するべきではない
 
 ### void*
