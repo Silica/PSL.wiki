@@ -7,10 +7,10 @@ PSLスクリプトを実行する為のバーチャルマシンクラス
 
 ##メソッド
 * loadString(const string &str)			// 文字列をソースとしてコンパイルする
-* loadScript(const string &filename)	// ソースを読み込んでコンパイル、または[[bytecode]]を読み込む
-* loadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済み[[bytecode]]を読み込む
+* loadScript(const string &filename)	// ソースを読み込んでコンパイル、または[バイトコード](bytecode)を読み込む
+* loadCompiledCode(std::FILE *fp, unsigned long size)	// コンパイル済み[バイトコード](bytecode)を読み込む
 * loadCompiledCode(const string &filename)
-* writeCompiledCode(std::FILE *fp)		// コンパイル済みの[[bytecode]]を出力する
+* writeCompiledCode(std::FILE *fp)		// コンパイル済みの[バイトコード](bytecode)を出力する
 * writeCompiledCode(const string &filename)
 
 ここまでは全てenum PSLVM::error列挙体の値を返す
